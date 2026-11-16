@@ -1,0 +1,38 @@
+
+experiment:
+  name: lab06_fashion_mnist
+  seed: 42
+  device: cpu
+
+dataset:
+  name: FashionMNIST
+  data_dir: ./data
+  download: true
+  train_size: 55000
+  validation_size: 5000
+  test_size: 10000
+  split_seed: 42
+  transform:
+    mean: 0.2860
+    std: 0.3530
+
+model:
+  name: CNN
+  input_channels: 1
+  num_classes: 10
+
+training:
+  epochs: 5
+  batch_size: 128
+  learning_rate: 0.001
+  optimizer: Adam
+  loss: CrossEntropyLoss
+  num_workers: 0
+
+checkpoint:
+  directory: ./lab06/checkpoints
+  save_every_epoch: true
+
+mlflow:
+  experiment_name: Lab06_FashionMNIST
+  tracking_uri: ./mlruns

@@ -1,0 +1,5 @@
+stage,time_ms,percentage
+Data Loading,28763.716,74.95
+Forward Pass,4518.224,11.77
+Backward Pass,4264.715,11.11
+Optimizer Step,831.799,2.17

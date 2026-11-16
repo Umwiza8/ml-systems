@@ -1,0 +1,3 @@
+experiment,training_time_seconds,test_loss,test_accuracy
+Normal_Batch_256,65.976,0.3171,88.76
+Accumulation_64x4,163.828,0.3172,88.8

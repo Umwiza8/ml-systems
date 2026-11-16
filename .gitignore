@@ -6,3 +6,6 @@ __pycache__/
 data/
 .pytest_cache/
 .vscode/
+
+# Large profiling trace
+lab06/results/profiling_trace.json

@@ -1,0 +1,7 @@
+optimizer,scheduler,training_time_seconds,best_validation_accuracy,test_loss,test_accuracy,final_learning_rate
+Adam,StepLR,146.464,90.72,0.2726,90.24,1e-05
+Adam,CosineAnnealingLR,201.261,90.68,0.2703,90.26,0.0
+Adam,ReduceLROnPlateau,212.983,90.9,0.2646,90.56,0.001
+SGD,StepLR,239.318,86.12,0.3939,86.05,1e-05
+SGD,CosineAnnealingLR,187.964,86.24,0.3923,86.21,0.0
+SGD,ReduceLROnPlateau,183.076,86.66,0.3706,86.81,0.001

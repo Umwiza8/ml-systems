@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/eliza/ML_Systems_Labs/ml-systems/mlruns/430633115280831316/3a94cf333aec4655bdb9e035cba66088/artifacts
+end_time: 1794316708533
+entry_point_name: ''
+experiment_id: '430633115280831316'
+lifecycle_stage: active
+run_id: 3a94cf333aec4655bdb9e035cba66088
+run_name: CNN_baseline
+run_uuid: 3a94cf333aec4655bdb9e035cba66088
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1794316647317
+status: 3
+tags: []
+user_id: eliza
