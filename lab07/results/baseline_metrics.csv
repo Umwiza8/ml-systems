@@ -1,0 +1,2 @@
+model,parameters,test_accuracy,test_loss,model_size_mb,inference_latency_ms,training_time_seconds,epochs,batch_size,learning_rate,seed
+OversizedCNN,1191370,91.73,0.23755077257156373,4.54958438873291,0.7773639995139092,285.8949353999924,5,128,0.001,42

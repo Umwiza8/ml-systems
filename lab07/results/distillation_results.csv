@@ -1,0 +1,3 @@
+model,parameters,test_accuracy,test_loss,model_size_mb,inference_latency_ms,distillation_used,temperature,alpha
+student_plain,98834,89.51,0.28353899376392366,0.38126087188720703,0.21823400049470365,False,0,0
+student_distilled,98834,89.34,0.30198207967281343,0.38132190704345703,0.2709450002294034,True,4.0,0.5
