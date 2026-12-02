@@ -1,0 +1,8 @@
+model,accuracy_percent,size_mb,latency_ms
+Baseline,91.73,4.5496,0.5667
+Structured Pruned,92.09,1.9097,0.3231
+Distilled,89.34,0.3813,0.2317
+Dynamic Quantized,91.74,2.2525,0.9887
+Static Quantized,91.68,1.1589,4.6851
+Pruned + Dynamic Quantized,92.03,0.761,0.524
+Distilled + Dynamic Quantized,89.34,0.1672,0.7478

@@ -1,0 +1,10 @@
+{
+    "onnx_file": "C:\\Users\\eliza\\ML_Systems_Labs\\ml-systems\\lab08\\checkpoints\\baseline_cnn.onnx",
+    "provider": "CPUExecutionProvider",
+    "pytorch_latency_ms": 0.7759150001220405,
+    "onnx_latency_ms": 0.6034564001020044,
+    "max_output_difference": 1.2814998626708984e-06,
+    "mean_output_difference": 5.871057737749652e-07,
+    "tolerance": 0.0001,
+    "outputs_match": true
+}
