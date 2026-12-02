@@ -1,46 +1,106 @@
-# Individual Project Proposal
+# MACHINE LEARNING LAB PROJECT PROPOSAL
 
-**Title:** Optimization and Deployment of a Lightweight CNN for Edge-Based Image Classification
+## Project Title
+**Development and Optimization of a Lightweight AI-Based Sales Analysis and Demand Forecasting System for Small Businesses**
 
 **Student Name:** Umwiza Elizabeth Habimana  
-**Student ID:** 70884  
-**Dataset:** Fashion-MNIST
+**Student ID:** 70884
 
 ### 1. Problem Statement
 
-Deploying machine-learning models on resource-constrained devices requires balancing prediction accuracy, inference speed, and model size. Although convolutional neural networks can achieve good classification performance, their deployment may be limited by hardware resources such as memory and computational capacity.
+Small and medium-sized businesses generate daily sales data through their purchasing and selling activities. However, many business owners rely on manual records or basic spreadsheets to monitor sales, manage inventory and make purchasing decisions.
 
-This project aims to develop and optimize a lightweight Convolutional Neural Network (CNN) for image classification, making it suitable for deployment on resource-constrained computing devices.
+Without proper data analysis, it can be difficult to identify best-selling products, recognize changes in customer demand, predict future sales and determine which products need restocking.
 
-### 2. Dataset and Model
+This project proposes the development of a lightweight machine learning system that analyzes historical sales data, identifies sales patterns and predicts future product demand. The system aims to help small business owners better understand their sales performance and make more informed inventory and purchasing decisions.
 
-The project will use the Fashion-MNIST dataset, which contains 70,000 grayscale images representing ten clothing categories. The dataset consists of 55,000 training images, 5,000 validation images, and 10,000 test images.
+### 2. Dataset
 
-The baseline model is a CNN developed using PyTorch. It contains two convolutional layers followed by a fully connected classification layer. The model has approximately 20,490 trainable parameters.
+- **Dataset Name:** Online Retail II
+- **Source:** UCI Machine Learning Repository
+- **Dataset Link:** https://archive.ics.uci.edu/dataset/502/online+retail+ii
+- **Dataset Size:** Approximately 1,067,371 transaction records.
+- **Input Features:** Product identifiers, quantities sold, transaction dates, unit prices and other transaction information.
+- **Target Variable:** Future product demand, represented by the quantity of products sold over a defined prediction period.
+- **Data Preparation:** Transaction records will be cleaned, aggregated into daily or weekly product sales and transformed into time-based features for machine learning.
 
-### 3. Success Metrics
+The dataset provides historical retail transaction information that can be used to investigate sales trends and develop demand forecasting models.
 
-The optimized model will be evaluated using:
+### 3. Project Objectives
 
-- Classification accuracy: target of at least 88%.
-- Inference latency: no more than 50 milliseconds per image.
-- Model size: no more than 5 MB.
-- Memory consumption during inference.
+1. Collect, clean and preprocess historical retail transaction data.
+2. Analyze sales patterns and identify product performance trends.
+3. Develop machine learning models to predict future product demand.
+4. Investigate model optimization techniques, including pruning and INT8 quantization.
+5. Compare the predictive performance and computational efficiency of original and optimized models.
+6. Demonstrate how demand predictions can support inventory planning and business purchasing decisions.
 
-The optimized model should maintain reasonable classification accuracy while satisfying the deployment constraints.
+### 4. Machine Learning Approach
 
-### 4. Planned Optimization Techniques
+The project will investigate and compare different approaches to sales forecasting.
 
-The project will investigate the following optimization methods:
+**Proposed models:**
 
-- **Quantization:** Reduce numerical precision, such as converting model weights from FP32 to INT8, to reduce storage and potentially improve inference efficiency.
-- **Pruning:** Remove less important model weights or connections to reduce model complexity.
-- **Performance evaluation:** Compare the optimized model against the original model in terms of accuracy, latency, and model size.
+- Naive forecasting baseline.
+- Random Forest Regressor.
+- XGBoost Regressor.
+- Lightweight Neural Network.
 
-### 5. Deployment and Evaluation
+Historical sales quantities and time-based features will be used to predict future product demand.
 
-The model will initially be evaluated in a CPU-based environment. Its performance will be measured before and after optimization. The final results will be compared to determine whether the optimization techniques improve deployment efficiency while maintaining acceptable classification accuracy.
+The models will be evaluated using time-based training, validation and testing splits to ensure that future information does not leak into the training process.
 
-### Expected Outcome
+### 5. Model Optimization Strategy
 
-The expected outcome is a compact and efficient CNN that demonstrates the practical application of machine-learning optimization techniques for edge deployment.
+After developing and evaluating the baseline models, optimization techniques will be investigated to reduce computational requirements.
+
+The proposed techniques include:
+
+- **Model Pruning:** Removing less important neural network connections to investigate reductions in model size and computational requirements.
+- **INT8 Quantization:** Reducing neural network weight precision from floating-point representation to 8-bit integer representation where supported.
+- **Performance Comparison:** Measuring the effects of optimization on forecasting performance, model size, inference latency and memory consumption.
+
+The objective is to determine whether a lightweight forecasting model can maintain acceptable predictive performance while requiring fewer computational resources.
+
+### 6. Evaluation Metrics
+
+The project will use the following metrics:
+
+**Predictive Performance:**
+- Mean Absolute Error (MAE).
+- Root Mean Squared Error (RMSE).
+- Weighted Absolute Percentage Error (WAPE).
+
+**Computational Performance:**
+- Model size on disk (MB).
+- Single-sample inference latency (ms).
+- Memory consumption.
+- Compression percentage.
+
+The original and optimized models will be evaluated using the same test dataset and hardware environment.
+
+### 7. Proposed Technologies
+
+- Programming Language: Python.
+- Data Processing: Pandas and NumPy.
+- Machine Learning: Scikit-learn and XGBoost.
+- Deep Learning: PyTorch.
+- Model Optimization: PyTorch pruning and quantization tools.
+- Visualization: Matplotlib and Seaborn.
+
+### 8. Expected Outcomes
+
+The project is expected to produce:
+
+1. A prepared dataset suitable for sales demand forecasting.
+2. Trained machine learning models capable of predicting future product demand.
+3. A comparison of different forecasting approaches.
+4. An optimized neural network using pruning and INT8 quantization.
+5. Experimental results demonstrating the relationship between model size, inference speed and prediction accuracy.
+6. A practical demonstration of how machine learning can help small businesses understand sales patterns and make better inventory decisions.
+
+### 9. Project Scope
+
+The project will focus primarily on historical sales analysis, product demand forecasting and machine learning model optimization.
+
+A simple demonstration of how predictions can support inventory and purchasing decisions may also be included. The project will not attempt to develop a complete point-of-sale or accounting management system.
