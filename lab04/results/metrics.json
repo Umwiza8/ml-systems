@@ -1,0 +1,12 @@
+{
+    "model": "Logistic Regression",
+    "dataset": "Adult Census Income",
+    "features": "With engineered features",
+    "target": "Income above $50K",
+    "train_samples": 34163,
+    "test_samples": 14653,
+    "accuracy": 0.8572306012420665,
+    "f1_score": 0.6689873417721519,
+    "precision": 0.7512437810945274,
+    "recall": 0.602966343411295
+}

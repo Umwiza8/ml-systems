@@ -1,129 +1,157 @@
 
-from pathlib import Path
-
-import numpy as np
+import os
+import sys
+import json
+import joblib
 import pandas as pd
 
-from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score
+)
 
-ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "lab04" / "results"
-
-NUMERIC_COLUMNS = [
-    "age", "fnlwgt", "education-num", "capital-gain",
-    "capital-loss", "hours-per-week"
-]
-
-CATEGORICAL_COLUMNS = [
-    "workclass", "education", "marital-status", "occupation",
-    "relationship", "race", "sex", "native-country"
-]
+from custom_transformers import TrainingPercentileClipper
 
 
-class TrainingPercentileClipper(BaseEstimator, TransformerMixin):
-    def __init__(self, lower_percentile=0.01, upper_percentile=0.99):
-        self.lower_percentile = lower_percentile
-        self.upper_percentile = upper_percentile
+# Paths
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+RESULTS_DIR = os.path.join(BASE_DIR, "results")
+MODELS_DIR = os.path.join(BASE_DIR, "models")
 
-    def fit(self, X, y=None):
-        X = np.asarray(X, dtype=float)
-        self.lower_bounds_ = np.nanquantile(
-            X, self.lower_percentile, axis=0
-        )
-        self.upper_bounds_ = np.nanquantile(
-            X, self.upper_percentile, axis=0
-        )
-        return self
-
-    def transform(self, X):
-        X = np.asarray(X, dtype=float)
-        return np.clip(X, self.lower_bounds_, self.upper_bounds_)
+os.makedirs(RESULTS_DIR, exist_ok=True)
+os.makedirs(MODELS_DIR, exist_ok=True)
 
 
+# Load processed training and test data
+X_train = pd.read_csv(os.path.join(RESULTS_DIR, "X_train_clean.csv"))
+X_test = pd.read_csv(os.path.join(RESULTS_DIR, "X_test_raw.csv"))
+
+y_train = pd.read_csv(os.path.join(RESULTS_DIR, "y_train_clean.csv")).squeeze()
+y_test = pd.read_csv(os.path.join(RESULTS_DIR, "y_test.csv")).squeeze()
+
+
+# Feature engineering
 def add_features(data):
     data = data.copy()
-    data["capital_net"] = data["capital-gain"] - data["capital-loss"]
-    data["hours_per_age"] = data["hours-per-week"] / (data["age"] - 16)
+
+    if "capital-gain" in data.columns and "capital-loss" in data.columns:
+        data["capital_net"] = data["capital-gain"] - data["capital-loss"]
+
+    if "hours-per-week" in data.columns and "age" in data.columns:
+        data["hours_per_age"] = (
+            data["hours-per-week"] / data["age"].replace(0, 1)
+        )
+
     return data
 
 
-def build_preprocessor(use_engineered_features):
-    numeric_features = NUMERIC_COLUMNS.copy()
-
+# Model training and evaluation
+def train_and_evaluate(X_train, X_test, y_train, y_test, use_engineered_features):
     if use_engineered_features:
-        numeric_features += ["capital_net", "hours_per_age"]
+        X_train = add_features(X_train)
+        X_test = add_features(X_test)
+
+    numeric_features = X_train.select_dtypes(include=["int64", "float64"]).columns.tolist()
+    categorical_features = X_train.select_dtypes(include=["object"]).columns.tolist()
 
     numeric_pipeline = Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
-        ("clip", TrainingPercentileClipper()),
-        ("scaler", StandardScaler()),
+        ("clipper", TrainingPercentileClipper()),
+        ("scaler", StandardScaler())
     ])
 
     categorical_pipeline = Pipeline([
         ("imputer", SimpleImputer(strategy="most_frequent")),
-        ("onehot", OneHotEncoder(handle_unknown="ignore")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore"))
     ])
 
-    return ColumnTransformer([
-        ("numeric", numeric_pipeline, numeric_features),
-        ("categorical", categorical_pipeline, CATEGORICAL_COLUMNS),
+    preprocessor = ColumnTransformer([
+        ("num", numeric_pipeline, numeric_features),
+        ("cat", categorical_pipeline, categorical_features)
     ])
 
+    model = Pipeline([
+        ("preprocessor", preprocessor),
+        ("classifier", LogisticRegression(max_iter=1000, random_state=42))
+    ])
 
-def main():
-    X_train = pd.read_csv(RESULTS / "X_train_clean.csv")
-    X_test = pd.read_csv(RESULTS / "X_test_raw.csv")
-    y_train = pd.read_csv(RESULTS / "y_train_clean.csv").iloc[:, 0]
-    y_test = pd.read_csv(RESULTS / "y_test.csv").iloc[:, 0]
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
 
-    if not (len(X_train) == len(y_train) and len(X_test) == len(y_test)):
-        raise ValueError("Feature and label counts do not match.")
+    metrics = {
+        "accuracy": float(accuracy_score(y_test, predictions)),
+        "f1_score": float(f1_score(y_test, predictions, pos_label=">50K")),
+        "precision": float(precision_score(y_test, predictions, pos_label=">50K")),
+        "recall": float(recall_score(y_test, predictions, pos_label=">50K"))
+    }
 
-    results = []
-
-    for use_features in [False, True]:
-        train_data = X_train.copy()
-        test_data = X_test.copy()
-
-        if use_features:
-            train_data = add_features(train_data)
-            test_data = add_features(test_data)
-
-        model = Pipeline([
-            ("preprocessor", build_preprocessor(use_features)),
-            ("classifier", LogisticRegression(
-                max_iter=1000, random_state=42
-            )),
-        ])
-
-        model.fit(train_data, y_train)
-        predictions = model.predict(test_data)
-
-        accuracy = accuracy_score(y_test, predictions)
-        f1 = f1_score(y_test, predictions, pos_label=">50K")
-
-        results.append({
-            "model": (
-                "With engineered features"
-                if use_features
-                else "Without engineered features"
-            ),
-            "accuracy": accuracy,
-            "f1_score": f1,
-        })
-
-        print(results[-1])
-
-    results_df = pd.DataFrame(results)
-    results_df.to_csv(RESULTS / "model_comparison.csv", index=False)
-    print(results_df.to_string(index=False))
+    return model, metrics
 
 
-if __name__ == "__main__":
-    main()
+# Train and compare both versions
+results = []
+
+for use_features in [False, True]:
+    name = "With engineered features" if use_features else "Without engineered features"
+
+    print(f"\nTraining model: {name}")
+
+    model, metrics = train_and_evaluate(
+        X_train,
+        X_test,
+        y_train,
+        y_test,
+        use_features
+    )
+
+    results.append({
+        "model": name,
+        **metrics
+    })
+
+    print(metrics)
+
+    if use_features:
+        best_model = model
+        best_metrics = metrics
+
+
+# Save model comparison
+comparison_df = pd.DataFrame(results)
+comparison_df.to_csv(
+    os.path.join(RESULTS_DIR, "model_comparison.csv"),
+    index=False
+)
+
+
+# Save the best baseline model
+model_path = os.path.join(MODELS_DIR, "baseline_model.joblib")
+joblib.dump(best_model, model_path)
+
+print(f"\nBASELINE MODEL SAVED: {model_path}")
+
+
+# Save metrics
+metrics_data = {
+    "model": "Logistic Regression",
+    "dataset": "Adult Census Income",
+    "features": "With engineered features",
+    "target": "Income above $50K",
+    "train_samples": int(len(X_train)),
+    "test_samples": int(len(X_test)),
+    **best_metrics
+}
+
+metrics_path = os.path.join(RESULTS_DIR, "metrics.json")
+
+with open(metrics_path, "w") as file:
+    json.dump(metrics_data, file, indent=4)
+
+print(f"METRICS SAVED: {metrics_path}")
