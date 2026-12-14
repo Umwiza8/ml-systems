@@ -1,0 +1,15 @@
+{
+  "rounds": 5,
+  "warmup_per_round": 10,
+  "repetitions_per_round": 100,
+  "cpu_threads_each_runtime": 1,
+  "pytorch_mean_of_round_medians_ms": 0.8058700026595034,
+  "pytorch_sd_of_round_medians_ms": 0.048725928017508746,
+  "onnx_mean_of_round_medians_ms": 0.42976999684469774,
+  "onnx_sd_of_round_medians_ms": 0.02331455029556717,
+  "absolute_difference_ms": 0.3761000058148056,
+  "combined_run_to_run_variation_ms": 0.05401651892386231,
+  "difference_exceeds_combined_run_variation": true,
+  "max_absolute_output_difference": 4.76837158203125e-07,
+  "interpretation_rule": "Difference exceeds run-to-run variation when absolute difference between runtime mean p50 values is greater than sqrt(sd_pytorch^2 + sd_onnx^2)."
+}

@@ -1,0 +1,24 @@
+{
+  "workload": "single-sample Fashion-MNIST inference",
+  "label_of_test_image_0": 9,
+  "cold_first_call_ms": 29.913299993495457,
+  "p50_ms": 0.4588000010699034,
+  "p95_ms": 0.7411050064547453,
+  "p99_ms": 1.6645340013201366,
+  "mean_ms": 0.5147770000621676,
+  "std_ms": 0.23717215593189123,
+  "warmup": 10,
+  "repetitions": 100,
+  "environment": {
+    "python": "3.11.8",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.14.1+cpu",
+    "torch_num_threads_default": 14,
+    "torch_num_interop_threads": 14,
+    "numpy": "1.26.4",
+    "seed": 42,
+    "warmup_iterations": 10,
+    "measurement_repetitions": 100
+  }
+}

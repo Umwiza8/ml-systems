@@ -1,0 +1,3 @@
+workload,duration_seconds,inference_calls,emissions_kg_co2eq,emissions_per_unit
+one_training_epoch_60000_images,74.91530920000514,,0.0006618731733749081,one epoch
+5000_single_sample_inferences,6.241509100000258,5000,6.299758699386615e-05,1.2599517398773229e-08
