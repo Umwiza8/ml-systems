@@ -1,0 +1,13 @@
+corruption,severity,accuracy
+noise,0,89.5
+noise,0.05,88.94
+noise,0.1,86.32
+noise,0.2,67.72
+blur,0,89.5
+blur,1,81.78
+blur,2,71.12
+brightness,0.5,85.21
+brightness,0.75,89.15
+brightness,1,89.5
+brightness,1.25,88.96
+brightness,1.5,88.94

@@ -1,0 +1,11 @@
+model,epsilon,accuracy
+original,0,89.5
+original,0.01,81.16
+original,0.02,71.08
+original,0.05,43.16
+original,0.1,15.29
+adversarial_trained,0,88.86
+adversarial_trained,0.01,85.29
+adversarial_trained,0.02,81.48
+adversarial_trained,0.05,69.53
+adversarial_trained,0.1,47.58
