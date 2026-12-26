@@ -38,5 +38,3 @@ def test_both_conditions_can_trigger_investigation():
     assert result["retraining_investigation_required"] is True
     assert len(result["reasons"]) == 2
 
-def test_deliberate_ci_failure():
-    assert 1 == 2
