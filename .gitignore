@@ -9,3 +9,10 @@ data/
 
 # Large profiling trace
 lab06/results/profiling_trace.json
+
+# Lab 10 reference data required by the application
+!lab10/data/
+!lab10/data/**
+
+# Lab 10 generated request logs
+lab10/logs/*.jsonl
